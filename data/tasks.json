@@ -1,0 +1,254 @@
+{
+  "astuti": [
+    {
+      "id": "template-study-1780034485153-0",
+      "title": "📖 Read textbook pages & summarize concepts (45m)",
+      "desc": "Deep focus reading session. Zero distractions. Take active margin notes.",
+      "category": "study",
+      "priority": "high",
+      "dueDate": "2026-05-29",
+      "reminderEnabled": true,
+      "reminderTime": "11:46",
+      "completed": false,
+      "reminderTriggered": false,
+      "subtasks": [
+        {
+          "id": "st-template-1780034485153-0-0",
+          "title": "Set Pomodoro timer",
+          "completed": false
+        },
+        {
+          "id": "st-template-1780034485153-0-1",
+          "title": "Read assigned pages",
+          "completed": false
+        },
+        {
+          "id": "st-template-1780034485153-0-2",
+          "title": "Jot down core formula formulas",
+          "completed": false
+        }
+      ]
+    },
+    {
+      "id": "template-study-1780034485153-1",
+      "title": "✍️ Summarize & build active recall flashcards",
+      "desc": "Draft 5-10 QA flashcards covering the core principles reviewed today.",
+      "category": "study",
+      "priority": "medium",
+      "dueDate": "2026-05-29",
+      "reminderEnabled": false,
+      "reminderTime": "",
+      "completed": false,
+      "reminderTriggered": false,
+      "subtasks": [
+        {
+          "id": "st-template-1780034485153-1-0",
+          "title": "Draft questions",
+          "completed": false
+        },
+        {
+          "id": "st-template-1780034485153-1-1",
+          "title": "Log key textbook definitions",
+          "completed": false
+        }
+      ]
+    },
+    {
+      "id": "template-study-1780034485153-2",
+      "title": "🧠 Practice active recall self-test",
+      "desc": "Answer flashcards or do textbook exercises without looking at resources.",
+      "category": "study",
+      "priority": "high",
+      "dueDate": "2026-05-29",
+      "reminderEnabled": false,
+      "reminderTime": "",
+      "completed": false,
+      "reminderTriggered": false,
+      "subtasks": [
+        {
+          "id": "st-template-1780034485153-2-0",
+          "title": "Attempt 5 self-review test questions",
+          "completed": false
+        },
+        {
+          "id": "st-template-1780034485153-2-1",
+          "title": "Review mistakes",
+          "completed": false
+        }
+      ]
+    },
+    {
+      "id": "template-study-1780034485153-3",
+      "title": "🧪 Review weak topics & search expert tutorials",
+      "desc": "Look up video walkthroughs or peer notes to clear confusing topics.",
+      "category": "study",
+      "priority": "medium",
+      "dueDate": "2026-05-29",
+      "reminderEnabled": false,
+      "reminderTime": "",
+      "completed": false,
+      "reminderTriggered": false,
+      "subtasks": [
+        {
+          "id": "st-template-1780034485153-3-0",
+          "title": "Search tutorial video for tough topics",
+          "completed": false
+        }
+      ]
+    },
+    {
+      "id": "template-study-1780034485153-4",
+      "title": "📝 Sort desk & outline tomorrow’s focus",
+      "desc": "Prepare the exact textbook and chapter needed for tomorrow.",
+      "category": "study",
+      "priority": "low",
+      "dueDate": "2026-05-29",
+      "reminderEnabled": false,
+      "reminderTime": "",
+      "completed": false,
+      "reminderTriggered": false,
+      "subtasks": [
+        {
+          "id": "st-template-1780034485153-4-0",
+          "title": "Clear materials off keyboard desk",
+          "completed": false
+        },
+        {
+          "id": "st-template-1780034485153-4-1",
+          "title": "Write next syllabus target",
+          "completed": false
+        }
+      ]
+    },
+    {
+      "id": "template-routine-1780034715627-0",
+      "title": "🌅 Morning stretching & light workout",
+      "desc": "Re-energize your cardiac and muscle systems with stretching or push-ups.",
+      "category": "routine",
+      "priority": "high",
+      "dueDate": "2026-05-29",
+      "reminderEnabled": true,
+      "reminderTime": "11:50",
+      "completed": false,
+      "reminderTriggered": false,
+      "subtasks": [
+        {
+          "id": "st-template-1780034715627-0-0",
+          "title": "Drink full water glass",
+          "completed": false
+        },
+        {
+          "id": "st-template-1780034715627-0-1",
+          "title": "10-min mobility stretches",
+          "completed": false
+        },
+        {
+          "id": "st-template-1780034715627-0-2",
+          "title": "5-min deep breathing box exercise",
+          "completed": false
+        }
+      ]
+    },
+    {
+      "id": "template-routine-1780034715627-1",
+      "title": "💧 Hydrate & healthy breakfast assembly",
+      "desc": "Refuel mind and physique with whole foods, protein, and water.",
+      "category": "routine",
+      "priority": "high",
+      "dueDate": "2026-05-29",
+      "reminderEnabled": false,
+      "reminderTime": "",
+      "completed": false,
+      "reminderTriggered": false,
+      "subtasks": [
+        {
+          "id": "st-template-1780034715627-1-0",
+          "title": "Prepare meals",
+          "completed": false
+        },
+        {
+          "id": "st-template-1780034715627-1-1",
+          "title": "Drink 500ml water",
+          "completed": false
+        }
+      ]
+    },
+    {
+      "id": "template-routine-1780034715627-2",
+      "title": "📚 Read 10 pages of growth books",
+      "desc": "Focus on business, psychology, philosophy, or personal growth.",
+      "category": "routine",
+      "priority": "medium",
+      "dueDate": "2026-05-29",
+      "reminderEnabled": false,
+      "reminderTime": "",
+      "completed": false,
+      "reminderTriggered": false,
+      "subtasks": [
+        {
+          "id": "st-template-1780034715627-2-0",
+          "title": "Highlight core quotes",
+          "completed": false
+        },
+        {
+          "id": "st-template-1780034715627-2-1",
+          "title": "Note 1 actionable idea",
+          "completed": false
+        }
+      ]
+    },
+    {
+      "id": "template-routine-1780034715627-3",
+      "title": "🚶 Evening walk & wind-down screen blackout",
+      "desc": "Unplug all tech. Go outside or stretch without screens. Let the optic nerve rest.",
+      "category": "routine",
+      "priority": "medium",
+      "dueDate": "2026-05-29",
+      "reminderEnabled": false,
+      "reminderTime": "",
+      "completed": false,
+      "reminderTriggered": false,
+      "subtasks": [
+        {
+          "id": "st-template-1780034715627-3-0",
+          "title": "Phone placed on silent dock",
+          "completed": false
+        },
+        {
+          "id": "st-template-1780034715627-3-1",
+          "title": "20-min walking routine",
+          "completed": false
+        }
+      ]
+    },
+    {
+      "id": "template-routine-1780034715627-4",
+      "title": "📓 Map out tomorrow’s top 3 priority milestones",
+      "desc": "Establish tomorrow’s direction so you hit the desk with instant speed.",
+      "category": "routine",
+      "priority": "low",
+      "dueDate": "2026-05-29",
+      "reminderEnabled": false,
+      "reminderTime": "",
+      "completed": false,
+      "reminderTriggered": false,
+      "subtasks": [
+        {
+          "id": "st-template-1780034715627-4-0",
+          "title": "List priority 1",
+          "completed": false
+        },
+        {
+          "id": "st-template-1780034715627-4-1",
+          "title": "List priority 2",
+          "completed": false
+        },
+        {
+          "id": "st-template-1780034715627-4-2",
+          "title": "List priority 3",
+          "completed": false
+        }
+      ]
+    }
+  ]
+}

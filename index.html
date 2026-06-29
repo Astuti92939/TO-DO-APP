@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AetherTask | Premium To-Do, Reminders & Templates</title>
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Visual background decoration blobs for futuristic glassmorphism -->
+    <div class="body-background-decorations">
+        <div class="decor-blob blob-1"></div>
+        <div class="decor-blob blob-2"></div>
+    </div>
+
+    <!-- Main App Container -->
+    <div class="app-container">
+
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <i data-lucide="check-circle-2"></i>
+                </div>
+                <div class="logo-text">AetherTask</div>
+            </div>
+
+            <nav class="menu-section">
+                <div class="menu-title">Workspace</div>
+                <a class="menu-item active" data-panel="dashboard">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a class="menu-item" data-panel="planner">
+                    <i data-lucide="calendar"></i>
+                    <span>Planner Grid</span>
+                </a>
+                <a class="menu-item" data-panel="templates">
+                    <i data-lucide="layers"></i>
+                    <span>Templates</span>
+                </a>
+                <a class="menu-item" data-panel="reminders">
+                    <i data-lucide="bell"></i>
+                    <span>Reminders</span>
+                </a>
+            </nav>
+
+            <div class="user-panel">
+                <div class="avatar">U</div>
+                <div class="user-info">
+                    <span class="user-name">Achiever</span>
+                    <span class="user-status">
+                        <span class="status-dot"></span>
+                        Reminder Engine Active
+                    </span>
+                </div>
+                <button class="action-icon logout" id="btn-logout" title="Logout Profile" style="margin-left: auto; flex-shrink: 0;">
+                    <i data-lucide="log-out"></i>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- Global Header -->
+            <header>
+                <div class="header-title-section">
+                    <h1 class="header-greeting" id="live-greeting">Hello, Achiever</h1>
+                    <span class="header-date" id="live-date">Loading date & time...</span>
+                </div>
+                <div class="header-controls">
+                    <button class="control-btn active" id="btn-sound-toggle" title="Toggle Sound Effects">
+                        <i data-lucide="volume-2"></i>
+                    </button>
+                    <button class="control-btn" id="btn-theme-toggle" title="Toggle Theme (Light/Dark)">
+                        <i data-lucide="moon"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- ==================== DASHBOARD PANEL ==================== -->
+            <section class="panel active" id="panel-dashboard">
+                
+                <!-- Quick Analytics Row -->
+                <div class="stats-grid">
+                    <div class="glass-card stat-widget stat-purple">
+                        <div class="stat-icon">
+                            <i data-lucide="check-square"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="stats-total-active">0</span>
+                            <span class="stat-label">Active Tasks</span>
+                        </div>
+                    </div>
+
+                    <div class="glass-card stat-widget stat-teal">
+                        <div class="stat-icon">
+                            <i data-lucide="trending-up"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="stats-completion-rate">0%</span>
+                            <span class="stat-label">Completion Rate</span>
+                        </div>
+                    </div>
+
+                    <div class="glass-card stat-widget stat-high">
+                        <div class="stat-icon">
+                            <i data-lucide="alert-circle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="stats-high-priority">0</span>
+                            <span class="stat-label">Urgent Tasks</span>
+                        </div>
+                    </div>
+
+                    <div class="glass-card stat-widget stat-medium">
+                        <div class="stat-icon">
+                            <i data-lucide="bell-ring"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="stats-active-reminders">0</span>
+                            <span class="stat-label">Reminders Set</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Two-Column Layout -->
+                <div class="dashboard-layout">
+                    
+                    <!-- Left: Task Feed -->
+                    <div class="glass-card" style="padding: 1.75rem;">
+                        <div class="board-actions">
+                            <div class="search-bar">
+                                <i data-lucide="search"></i>
+                                <input type="text" id="task-search-input" placeholder="Search tasks by name or tag...">
+                            </div>
+                            
+                            <div class="filter-tags" id="category-filter-bar">
+                                <span class="filter-chip active" data-category="all">All</span>
+                                <span class="filter-chip" data-category="study">Study</span>
+                                <span class="filter-chip" data-category="routine">Routine</span>
+                                <span class="filter-chip" data-category="assignment">Assignment</span>
+                                <span class="filter-chip" data-category="goals">Goals</span>
+                                <span class="filter-chip" data-category="health">Health</span>
+                            </div>
+                        </div>
+
+                        <!-- Task Cards Container -->
+                        <div class="tasks-container" id="tasks-list-root">
+                            <!-- Injected dynamically by JS -->
+                            <div class="empty-state">
+                                <i data-lucide="sparkles"></i>
+                                <div class="empty-state-title">No tasks found!</div>
+                                <div class="empty-state-desc">Apply one of our productivity templates or write a new custom task on the right panel to get started!</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Task Builder Dashboard Panel Widget -->
+                    <div class="glass-card">
+                        <h2 class="widget-title">
+                            <i data-lucide="plus-circle" style="color: var(--accent-purple);"></i>
+                            Create Task
+                        </h2>
+                        
+                        <form class="task-form" id="create-task-form" onsubmit="event.preventDefault();">
+                            <div class="form-group">
+                                <label for="task-title">Task Title</label>
+                                <input type="text" id="task-title" class="form-control" placeholder="What needs to be done?" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="task-desc">Description</label>
+                                <textarea id="task-desc" class="form-control" placeholder="Add short details..."></textarea>
+                            </div>
+
+                            <div class="form-row-2">
+                                <div class="form-group">
+                                    <label>Category</label>
+                                    <select id="task-category" class="form-control">
+                                        <option value="general">General</option>
+                                        <option value="study">Study</option>
+                                        <option value="routine">Daily Routine</option>
+                                        <option value="assignment">Assignments</option>
+                                        <option value="goals">Goals</option>
+                                        <option value="health">Health & Wellness</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Due Date</label>
+                                    <input type="date" id="task-due-date" class="form-control">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Priority</label>
+                                <div class="priority-selector">
+                                    <div class="priority-option low-opt active" data-priority="low">Low</div>
+                                    <div class="priority-option med-opt" data-priority="medium">Medium</div>
+                                    <div class="priority-option high-opt" data-priority="high">High</div>
+                                </div>
+                            </div>
+
+                            <!-- Subtasks Dynamic Builder -->
+                            <div class="form-group form-subtask-builder">
+                                <label>Subtasks</label>
+                                <div class="subtask-input-row">
+                                    <input type="text" id="subtask-input" class="form-control" placeholder="Add subtask details...">
+                                    <button type="button" class="btn-primary" id="btn-add-subtask-chip" style="padding: 0.5rem 1rem;">
+                                        <i data-lucide="plus"></i>
+                                    </button>
+                                </div>
+                                <div class="subtask-chip-list" id="subtask-chips-container">
+                                    <!-- Temporary chips display before creation -->
+                                </div>
+                            </div>
+
+                            <!-- Reminder System Widget Trigger -->
+                            <div class="form-group">
+                                <div class="reminder-toggle-container">
+                                    <input type="checkbox" id="task-reminder-toggle">
+                                    <label for="task-reminder-toggle" style="cursor: pointer; display: flex; align-items: center; gap: 0.5rem;">
+                                        <i data-lucide="bell" style="font-size: 1rem; color: var(--accent-purple);"></i>
+                                        Enable Reminder Alarm
+                                    </label>
+                                </div>
+                                
+                                <div id="reminder-time-group" style="display: none; margin-top: 0.75rem; animation: fadeIn 0.3s ease;">
+                                    <label for="task-reminder-time" style="font-size: 0.75rem; font-weight: 700;">Set Time</label>
+                                    <input type="time" id="task-reminder-time" class="form-control">
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn-primary" id="btn-submit-task" style="width: 100%; margin-top: 0.5rem;">
+                                <i data-lucide="sparkles"></i>
+                                Add to Workspace
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- ==================== PLANNER/CALENDAR PANEL ==================== -->
+            <section class="panel" id="panel-planner">
+                <div class="calendar-panel-layout">
+                    
+                    <!-- Left: Interactive Calendar Grid -->
+                    <div class="glass-card calendar-widget">
+                        <div class="calendar-header">
+                            <h2 class="calendar-month-year" id="calendar-month-year-label">June 2026</h2>
+                            <div class="calendar-nav-buttons">
+                                <button class="calendar-nav-btn" id="btn-prev-month">
+                                    <i data-lucide="chevron-left"></i>
+                                </button>
+                                <button class="calendar-nav-btn" id="btn-next-month">
+                                    <i data-lucide="chevron-right"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="calendar-grid" id="calendar-grid-root">
+                            <!-- Weekdays names -->
+                            <div class="calendar-weekday">Sun</div>
+                            <div class="calendar-weekday">Mon</div>
+                            <div class="calendar-weekday">Tue</div>
+                            <div class="calendar-weekday">Wed</div>
+                            <div class="calendar-weekday">Thu</div>
+                            <div class="calendar-weekday">Fri</div>
+                            <div class="calendar-weekday">Sat</div>
+
+                            <!-- Injected dynamically by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Right: Day's Planner Agenda -->
+                    <div class="glass-card">
+                        <h2 class="widget-title" id="agenda-date-label">
+                            <i data-lucide="list-todo" style="color: var(--accent-teal);"></i>
+                            Agenda for Today
+                        </h2>
+                        
+                        <div class="tasks-container" id="agenda-tasks-root">
+                            <!-- Filtered day tasks injected by JS -->
+                            <div class="empty-state">
+                                <i data-lucide="calendar-check"></i>
+                                <div class="empty-state-title">No tasks scheduled</div>
+                                <div class="empty-state-desc">You are free! No tasks due on this calendar day.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- ==================== TEMPLATES PANEL ==================== -->
+            <section class="panel" id="panel-templates">
+                <div style="margin-bottom: 0.5rem;">
+                    <h2 class="header-greeting" style="font-size: 1.8rem; margin-bottom: 0.25rem;">Productivity Blueprint Templates</h2>
+                    <p style="color: var(--text-secondary); font-weight: 500;">Boost your focus with pre-built task frameworks. Click a template to instantly load it into your workspace.</p>
+                </div>
+
+                <div class="templates-grid">
+                    
+                    <!-- 1. Scholar Flow (Study) -->
+                    <div class="glass-card template-card study">
+                        <div class="template-header">
+                            <div class="template-badge-icon">
+                                <i data-lucide="book-open"></i>
+                            </div>
+                            <div class="template-title">
+                                <span class="template-name">Scholar Flow</span>
+                                <span class="template-focus">Study & Academics</span>
+                            </div>
+                        </div>
+                        <p class="template-desc">Designed based on the Pomodoro technique and active recall practices. Perfect for exams, learning new skills, or deep work sessions.</p>
+                        
+                        <div class="template-tasks-preview">
+                            <div class="preview-title">Pre-configured Tasks (5)</div>
+                            <div class="preview-task">
+                                <span class="preview-task-left">
+                                    <span class="preview-task-prio high"></span>
+                                    📖 Read textbooks & papers (45m)
+                                </span>
+                                <span class="badge badge-tag">Study</span>
+                            </div>
+                            <div class="preview-task">
+                                <span class="preview-task-left">
+                                    <span class="preview-task-prio medium"></span>
+                                    ✍️ Summarize & build flashcards
+                                </span>
+                                <span class="badge badge-tag">Study</span>
+                            </div>
+                            <div class="preview-task">
+                                <span class="preview-task-left">
+                                    <span class="preview-task-prio high"></span>
+                                    🧠 Active Recall practice
+                                </span>
+                                <span class="badge badge-tag">Study</span>
+                            </div>
+                        </div>
+                        <button class="btn-template-apply" data-template-id="study">
+                            <i data-lucide="download"></i>
+                            Load Scholar Flow
+                        </button>
+                    </div>
+
+                    <!-- 2. Peak Performance (Daily Routine) -->
+                    <div class="glass-card template-card routine">
+                        <div class="template-header">
+                            <div class="template-badge-icon">
+                                <i data-lucide="sun"></i>
+                            </div>
+                            <div class="template-title">
+                                <span class="template-name">Peak Performance</span>
+                                <span class="template-focus">Daily Routine & Habits</span>
+                            </div>
+                        </div>
+                        <p class="template-desc">Build physical energy, mental clarity, and systematic structures with a high-performance morning and evening checklist.</p>
+                        
+                        <div class="template-tasks-preview">
+                            <div class="preview-title">Pre-configured Tasks (5)</div>
+                            <div class="preview-task">
+                                <span class="preview-task-left">
+                                    <span class="preview-task-prio high"></span>
+                                    🌅 Morning stretching & workout
+                                </span>
+                                <span class="badge badge-tag">Routine</span>
+                            </div>
+                            <div class="preview-task">
+                                <span class="preview-task-left">
+                                    <span class="preview-task-prio high"></span>
+                                    💧 Drink 500ml water & eat breakfast
+                                </span>
+                                <span class="badge badge-tag">Routine</span>
+                            </div>
+                            <div class="preview-task">
+                                <span class="preview-task-left">
+                                    <span class="preview-task-prio medium"></span>
+                                    📚 Read 10 pages of a book
+                                </span>
+                                <span class="badge badge-tag">Routine</span>
+                            </div>
+                        </div>
+                        <button class="btn-template-apply" data-template-id="routine">
+                            <i data-lucide="download"></i>
+                            Load Peak Routine
+                        </button>
+                    </div>
+
+                    <!-- 3. Grade Booster (Assignments) -->
+                    <div class="glass-card template-card assignment">
+                        <div class="template-header">
+                            <div class="template-badge-icon">
+                                <i data-lucide="pen-tool"></i>
+                            </div>
+                            <div class="template-title">
+                                <span class="template-name">Grade Booster</span>
+                                <span class="template-focus">Assignment Drafting</span>
+                            </div>
+                        </div>
+                        <p class="template-desc">Break academic research projects down into sequential parts to eliminate writer's block and ensure standard citation scoring.</p>
+                        
+                        <div class="template-tasks-preview">
+                            <div class="preview-title">Pre-configured Tasks (5)</div>
+                            <div class="preview-task">
+                                <span class="preview-task-left">
+                                    <span class="preview-task-prio high"></span>
+                                    🔍 Research brief & compile sources
+                                </span>
+                                <span class="badge badge-tag">Assignment</span>
+                            </div>
+                            <div class="preview-task">
+                                <span class="preview-task-left">
+                                    <span class="preview-task-prio medium"></span>
+                                    📐 Create outline & thesis statement
+                                </span>
+                                <span class="badge badge-tag">Assignment</span>
+                            </div>
+                            <div class="preview-task">
+                                <span class="preview-task-left">
+                                    <span class="preview-task-prio high"></span>
+                                    ✍️ Draft intro & body sections
+                                </span>
+                                <span class="badge badge-tag">Assignment</span>
+                            </div>
+                        </div>
+                        <button class="btn-template-apply" data-template-id="assignment">
+                            <i data-lucide="download"></i>
+                            Load Grade Booster
+                        </button>
+                    </div>
+
+                    <!-- 4. Milestone Architect (Goals) -->
+                    <div class="glass-card template-card goals">
+                        <div class="template-header">
+                            <div class="template-badge-icon">
+                                <i data-lucide="target"></i>
+                            </div>
+                            <div class="template-title">
+                                <span class="template-name">Milestone Architect</span>
+                                <span class="template-focus">Goal Setting</span>
+                            </div>
+                        </div>
+                        <p class="template-desc">Structure long-term career, financial, or developmental objectives into measurable sub-milestones with accountability checks.</p>
+                        
+                        <div class="template-tasks-preview">
+                            <div class="preview-title">Pre-configured Tasks (5)</div>
+                            <div class="preview-task">
+                                <span class="preview-task-left">
+                                    <span class="preview-task-prio high"></span>
+                                    🎯 Define SMART Goal & "Why"
+                                </span>
+                                <span class="badge badge-tag">Goals</span>
+                            </div>
+                            <div class="preview-task">
+                                <span class="preview-task-left">
+                                    <span class="preview-task-prio high"></span>
+                                    🗺️ Segment into 4 milestones
+                                </span>
+                                <span class="badge badge-tag">Goals</span>
+                            </div>
+                            <div class="preview-task">
+                                <span class="preview-task-left">
+                                    <span class="preview-task-prio medium"></span>
+                                    🗓️ Set weekly review calendar block
+                                </span>
+                                <span class="badge badge-tag">Goals</span>
+                            </div>
+                        </div>
+                        <button class="btn-template-apply" data-template-id="goals">
+                            <i data-lucide="download"></i>
+                            Load Goal Planner
+                        </button>
+                    </div>
+
+                    <!-- 5. Vitality Blueprint (Health & Wellness) -->
+                    <div class="glass-card template-card health">
+                        <div class="template-header">
+                            <div class="template-badge-icon">
+                                <i data-lucide="heart"></i>
+                            </div>
+                            <div class="template-title">
+                                <span class="template-name">Vitality Blueprint</span>
+                                <span class="template-focus">Health & Wellness</span>
+                            </div>
+                        </div>
+                        <p class="template-desc">Maximize your energy and inner peace. Contains structured mindfulness checklists, physical exercise slots, and sleep hygiene prep.</p>
+                        
+                        <div class="template-tasks-preview">
+                            <div class="preview-title">Pre-configured Tasks (5)</div>
+                            <div class="preview-task">
+                                <span class="preview-task-left">
+                                    <span class="preview-task-prio high"></span>
+                                    🧘 10m guided deep breathing
+                                </span>
+                                <span class="badge badge-tag">Health</span>
+                            </div>
+                            <div class="preview-task">
+                                <span class="preview-task-left">
+                                    <span class="preview-task-prio high"></span>
+                                    🏋️ 45m workout / power yoga
+                                </span>
+                                <span class="badge badge-tag">Health</span>
+                            </div>
+                            <div class="preview-task">
+                                <span class="preview-task-left">
+                                    <span class="preview-task-prio medium"></span>
+                                    🥗 Prep healthy meals
+                                </span>
+                                <span class="badge badge-tag">Health</span>
+                            </div>
+                        </div>
+                        <button class="btn-template-apply" data-template-id="health">
+                            <i data-lucide="download"></i>
+                            Load Vitality Blueprint
+                        </button>
+                    </div>
+
+                </div>
+            </section>
+
+
+            <!-- ==================== REMINDERS PANEL ==================== -->
+            <section class="panel" id="panel-reminders">
+                
+                <div class="dashboard-layout">
+                    <!-- Left: Upcoming Alarm Reminders -->
+                    <div class="glass-card">
+                        <h2 class="widget-title">
+                            <i data-lucide="alarm-clock" style="color: var(--accent-purple);"></i>
+                            Scheduled Reminders
+                        </h2>
+                        
+                        <div class="tasks-container" id="reminders-list-root">
+                            <!-- Trigger lists injected by JS -->
+                            <div class="empty-state">
+                                <i data-lucide="bell-off"></i>
+                                <div class="empty-state-title">No scheduled reminders</div>
+                                <div class="empty-state-desc">Active reminders will appear here once you enable them in task creation!</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Reminder Engine Settings -->
+                    <div class="glass-card">
+                        <h2 class="widget-title">
+                            <i data-lucide="sliders" style="color: var(--accent-teal);"></i>
+                            Engine Controls
+                        </h2>
+
+                        <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                            <div>
+                                <p style="font-size: 0.9rem; margin-bottom: 0.75rem; font-weight: 600;">System Notification Access</p>
+                                <button class="btn-primary" id="btn-request-notifications" style="width: 100%;">
+                                    <i data-lucide="shield-alert"></i>
+                                    Request Desktop Notifications
+                                </button>
+                                <p style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 0.5rem;">Allows AetherTask to fire native OS background notifications when the page is closed/in background.</p>
+                            </div>
+
+                            <hr style="border: 0; border-top: 1px dashed var(--border-card-hover);">
+
+                            <div>
+                                <p style="font-size: 0.9rem; margin-bottom: 0.75rem; font-weight: 600;">Audio Engine Test</p>
+                                <button class="btn-primary" id="btn-test-synth" style="width: 100%; background: var(--accent-teal-gradient); box-shadow: 0 4px 15px var(--accent-teal-glow);">
+                                    <i data-lucide="music"></i>
+                                    Play Synthesizer Test
+                                </button>
+                                <p style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 0.5rem;">Synthesizes a custom dual-frequency crystal chime in your browser using the HTML5 Web Audio API.</p>
+                            </div>
+
+                            <hr style="border: 0; border-top: 1px dashed var(--border-card-hover);">
+
+                            <div>
+                                <p style="font-size: 0.9rem; margin-bottom: 0.75rem; font-weight: 600;">Reminder Voice Test</p>
+                                <button class="btn-primary" id="btn-test-speech" style="width: 100%; background: linear-gradient(135deg, #f43f5e, #fb7185); box-shadow: 0 4px 15px rgba(244, 63, 94, 0.2);">
+                                    <i data-lucide="mic"></i>
+                                    Test Voice Synthesis (TTS)
+                                </button>
+                                <p style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 0.5rem;">Test browser vocal synthesis. System will speak the active task out loud when alarms trigger.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- ==================== ALARM MODAL OVERLAY ==================== -->
+    <div class="reminder-modal-overlay" id="alarm-overlay-root">
+        <div class="reminder-modal">
+            <div class="alarm-bell-icon">
+                <i data-lucide="bell"></i>
+            </div>
+            
+            <div class="alarm-content">
+                <span class="alarm-alert-label">Task Reminder Alarm</span>
+                <h3 class="alarm-task-title" id="alarm-task-title-label">Read textbook pages</h3>
+                <p class="alarm-task-desc" id="alarm-task-desc-label">Summarize equations and build notes.</p>
+            </div>
+
+            <div class="alarm-actions">
+                <button class="btn-alarm complete" id="alarm-btn-complete">
+                    <i data-lucide="check-circle-2"></i>
+                    Mark Task Completed
+                </button>
+                <button class="btn-alarm snooze" id="alarm-btn-snooze">
+                    <i data-lucide="clock"></i>
+                    Snooze Alert for 5 Mins
+                </button>
+                <button class="btn-alarm dismiss" id="alarm-btn-dismiss">
+                    Dismiss Reminder
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SIGN IN / LOGIN SCREEN OVERLAY ==================== -->
+    <div class="login-screen-overlay active" id="login-screen-root">
+        <div class="login-split-card">
+            <!-- Left Side: Inspirational Rotating Study Quotes -->
+            <div class="login-quotes-panel">
+                <div class="quotes-decor-glow"></div>
+                <div class="quotes-content-wrapper">
+                    <div class="quote-symbol-icon">
+                        <i data-lucide="quote"></i>
+                    </div>
+                    <blockquote class="quote-text-block">
+                        <p class="quote-phrase" id="rotating-quote-text">"Success is the sum of small efforts, repeated day in and day out."</p>
+                        <cite class="quote-author" id="rotating-quote-author">— Robert Collier</cite>
+                    </blockquote>
+                    <div class="quote-dots-nav" id="quote-dots-container">
+                        <!-- Navigation dots representing quotes index -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Side: User Name and Avatar Selector -->
+            <div class="login-form-panel">
+                <div class="login-header">
+                    <div class="logo-icon" style="margin-bottom: 0.5rem;">
+                        <i data-lucide="check-circle-2"></i>
+                    </div>
+                    <h2 class="login-title">Begin Your Journey</h2>
+                    <p class="login-subtitle">Name your workspace and choose your status icon</p>
+                </div>
+                
+                <form class="login-form-element" id="login-setup-form" onsubmit="event.preventDefault();">
+                    <div class="form-group">
+                        <label for="login-username">What is your Name?</label>
+                        <input type="text" id="login-username" class="form-control" placeholder="Enter your name or nickname..." required maxlength="15">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label style="margin-bottom: 0.75rem;">Choose Your Status Emoji</label>
+                        <div class="avatar-emoji-selector" id="avatar-emoji-root">
+                            <span class="avatar-emoji-option active" data-emoji="🚀">🚀</span>
+                            <span class="avatar-emoji-option" data-emoji="📚">📚</span>
+                            <span class="avatar-emoji-option" data-emoji="💡">💡</span>
+                            <span class="avatar-emoji-option" data-emoji="🎯">🎯</span>
+                            <span class="avatar-emoji-option" data-emoji="🧘">🧘</span>
+                            <span class="avatar-emoji-option" data-emoji="🏆">🏆</span>
+                            <span class="avatar-emoji-option" data-emoji="🎨">🎨</span>
+                            <span class="avatar-emoji-option" data-emoji="⚡">⚡</span>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary" style="width: 100%; margin-top: 1.5rem; height: 50px;">
+                        <i data-lucide="compass"></i>
+                        Enter Workspace
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Controller Logic -->
+    <script src="js/app.js?v=3"></script>
+</body>
+</html>
